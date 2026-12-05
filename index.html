@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Statsskicket</title>
+  <meta name="description" content="Samhällskunskap för åk 7–9: demokrati och diktatur, monarki och republik, parlamentarism och presidentstyre, vem som bestämmer vad, riksdag och regering och Sveriges grundlagar.">
+  <!-- The revision: raise both with every change that goes live; the start screen shows them (core.js) -->
+  <meta name="skolappar:version" content="1">
+  <meta name="skolappar:updated" content="2026-12-05">
+  <meta name="theme-color" content="#2b4c6f">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <!-- Top left is Kotten's (Skolappar's home button): the bar starts to the right of it (style.css, .bar) -->
+    <header class="bar">
+      <button class="back" id="back" type="button" hidden aria-label="Tillbaka till stationerna">‹ Stationer</button>
+      <span class="score" id="score" aria-live="polite">⭐ 0</span>
+      <button class="icon" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+
+    <section class="screen" id="home">
+      <h1>Statsskicket</h1>
+      <p class="lead">Vem bestämmer egentligen – i Sverige och i andra länder? Slå av och på friheter, bilda regering och ändra en grundlag.</p>
+      <div class="stations">
+        <button class="station" data-go="demokrati" type="button"><span class="emoji" aria-hidden="true">🗳️</span><b>Demokrati eller diktatur</b><small>slå av friheterna en i taget</small><em class="reach" id="reach-demokrati"></em><i id="star-demokrati"></i></button>
+        <button class="station" data-go="skick" type="button"><span class="emoji" aria-hidden="true">👑</span><b>Monarki eller republik</b><small>parlamentarism eller presidentstyre</small><em class="reach" id="reach-skick"></em><i id="star-skick"></i></button>
+        <button class="station" data-go="niva" type="button"><span class="emoji" aria-hidden="true">🧭</span><b>Vem bestämmer vad?</b><small>kommun, region, riksdag, EU och Sametinget</small><em class="reach" id="reach-niva"></em><i id="star-niva"></i></button>
+        <button class="station" data-go="riksdag" type="button"><span class="emoji" aria-hidden="true">🏛️</span><b>Riksdag och regering</b><small>349 platser, 4 % och vägen till en lag</small><em class="reach" id="reach-riksdag"></em><i id="star-riksdag"></i></button>
+        <button class="station" data-go="grundlag" type="button"><span class="emoji" aria-hidden="true">📜</span><b>Grundlagarna</b><small>fyra lagar som skyddar demokratin</small><em class="reach" id="reach-grundlag"></em><i id="star-grundlag"></i></button>
+        <button class="station" data-go="quiz" type="button"><span class="emoji" aria-hidden="true">★</span><b>Blandad utmaning</b><small>åtta uppgifter – och en fråga om yttrandefrihet</small><em class="reach" id="reach-quiz"></em><i id="star-quiz"></i></button>
+      </div>
+      <p class="facts">Åk 7–9 (byggd för åk 8), samhällskunskap. En station tar ungefär fem minuter.</p>
+
+      <details class="adult">
+        <summary>För dig som är vuxen</summary>
+        <p><b>Lgr22, samhällskunskap åk 7–9:</b></p>
+        <ul class="lgr">
+          <li><b>SH.7-9.3.1</b> ”Vad begreppen demokrati och diktatur, monarki och republik samt parlamentarism och presidentstyre innebär. Exempel på hur dessa olika stats- och styrelseskick kan fungera.”</li>
+          <li><b>SH.7-9.3.3</b> ”Sveriges politiska system med Europeiska unionen, riksdag, regering, Sametinget, regioner och kommuner. Sveriges grundlagar.”</li>
+          <li><b>SH.7-9.3.4</b> ”Var olika beslut fattas och exempel på hur besluten påverkar individer, grupper och samhället i stort. Individers och gruppers möjligheter att påverka den demokratiska processen.”</li>
+        </ul>
+        <p><b>Vad appen tränar:</b> fem stationer och en blandad utmaning. Varje station börjar med en modell att utforska och en fråga där eleven gissar först. Sedan kommer sex uppgifter som klättrar från Nivå 1 (åk 7) via Nivå 2 (åk 8) och Nivå 3 (åk 9) till Kluring – från att sortera kännetecken på demokrati och diktatur till negativ parlamentarism, misstroende och skillnaden mellan vad riksdagen beslutar och vad kommunen utför. Den blandade utmaningen tar också upp ideologiernas kärna (liberalism, konservatism, socialism, ekologism, nationalism – utan partier, SH.7-9.3.2) och slutar med en fråga utan rätt svar om gränsen mellan yttrandefrihet och kränkningar i sociala medier (SH.7-9.4.3).</p>
+        <p><b>Hur den fungerar:</b> allt står i text, så appen fungerar med ljudet avstängt. Ledtrådar finns i tre steg. Ett fel svar får en förklaring av just det misstaget och ett nytt försök; efter två fel visas lösningen, och uppgiften kommer tillbaka som repetition senare i omgången. Rätt på första försöket ger en nivå upp, två fel en nivå ned. Uppgifterna slumpas, så stationerna går att göra många gånger. Modellerna fungerar bra på en projektor: låt klassen gissa innan ni trycker. Partierna i riksdagsmodellen är påhittade, och appen rangordnar inga partier och nämner inga politiker.</p>
+        <p><b>Källor:</b> riksdagen.se (Så fungerar riksdagen, Så blir en lag, Grundlagarna, Regeringsbildning, Misstroendeförklaring), regeringen.se (Så styrs Sverige), regeringsformen (SFS 1974:152), val.se (Valmyndigheten: valdag och spärrar), skr.se (kommunernas och regionernas uppgifter), sametinget.se, europa.eu och eu-upplysningen vid riksdagen, skollagen (SFS 2010:800), brottsbalken (SFS 1962:700) och Skolverkets kursplan i samhällskunskap. Statsskicken i andra länder och ideologierna på den nivå som NE och läromedel för åk 7–9 beskriver.</p>
+        <p><b>Credits:</b> inga röster, bilder eller typsnitt utifrån – grafiken är ritad i koden och emoji kommer från systemet.</p>
+        <p>Inga konton, ingen reklam, inga uppgifter om barn. Stjärnor, nivåer och ljudval sparas bara på enheten.</p>
+        <p class="fine" id="version-adult"></p>
+      </details>
+      <p class="version" id="version"></p>
+    </section>
+
+    <!-- The stations: app.js builds the inside of each (level, progress, the task and the model) -->
+    <section class="screen st" id="demokrati" hidden data-title="Demokrati eller diktatur"></section>
+    <section class="screen st" id="skick" hidden data-title="Monarki eller republik"></section>
+    <section class="screen st" id="niva" hidden data-title="Vem bestämmer vad?"></section>
+    <section class="screen st" id="riksdag" hidden data-title="Riksdag och regering"></section>
+    <section class="screen st" id="grundlag" hidden data-title="Grundlagarna"></section>
+    <section class="screen st nomodel" id="quiz" hidden data-title="Blandad utmaning"></section>
+  </main>
+  <script src="core.js"></script>
+  <script src="data.js"></script>
+  <script src="gens.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
